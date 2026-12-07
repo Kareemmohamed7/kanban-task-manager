@@ -1,0 +1,208 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* ---------------------------------------------------------------
+   الخط: Cairo مضمّن محليًا (لا طلبات على الإنترنت وقت التشغيل)
+--------------------------------------------------------------- */
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('./assets/fonts/cairo-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF,
+    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('./assets/fonts/cairo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --breakpoint-nav: 787px;
+  --font-sans: 'Cairo', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+}
+
+:root {
+  --radius: 0.9rem;
+
+  --background: oklch(0.982 0.003 265);
+  --foreground: oklch(0.235 0.02 268);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.235 0.02 268);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.235 0.02 268);
+
+  --primary: oklch(0.512 0.186 277);
+  --primary-foreground: oklch(0.99 0.002 260);
+
+  --secondary: oklch(0.962 0.006 265);
+  --secondary-foreground: oklch(0.31 0.03 268);
+
+  --muted: oklch(0.965 0.005 265);
+  --muted-foreground: oklch(0.522 0.022 265);
+
+  --accent: oklch(0.958 0.012 275);
+  --accent-foreground: oklch(0.33 0.06 276);
+
+  --destructive: oklch(0.577 0.213 27);
+  --destructive-foreground: oklch(0.99 0.002 260);
+
+  --border: oklch(0.913 0.007 265);
+  --input: oklch(0.905 0.008 265);
+  --ring: oklch(0.512 0.186 277 / 45%);
+}
+
+.dark {
+  --background: oklch(0.185 0.014 265);
+  --foreground: oklch(0.968 0.004 265);
+
+  --card: oklch(0.228 0.016 265);
+  --card-foreground: oklch(0.968 0.004 265);
+
+  --popover: oklch(0.238 0.017 265);
+  --popover-foreground: oklch(0.968 0.004 265);
+
+  --primary: oklch(0.672 0.166 278);
+  --primary-foreground: oklch(0.16 0.02 268);
+
+  --secondary: oklch(0.272 0.018 265);
+  --secondary-foreground: oklch(0.955 0.005 265);
+
+  --muted: oklch(0.272 0.018 265);
+  --muted-foreground: oklch(0.72 0.016 265);
+
+  --accent: oklch(0.305 0.026 270);
+  --accent-foreground: oklch(0.955 0.008 270);
+
+  --destructive: oklch(0.66 0.19 25);
+  --destructive-foreground: oklch(0.16 0.02 268);
+
+  --border: oklch(0.312 0.017 265);
+  --input: oklch(0.34 0.018 265);
+  --ring: oklch(0.672 0.166 278 / 55%);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv01';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.55;
+  }
+
+  .dark input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.6;
+  }
+}
+
+@utility scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--muted-foreground) 30%, transparent) transparent;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background-color: color-mix(in oklab, var(--muted-foreground) 28%, transparent);
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility grid-pattern {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+@utility text-balance-ar {
+  text-wrap: balance;
+  line-height: 1.75;
+}
