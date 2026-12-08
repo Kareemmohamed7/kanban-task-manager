@@ -1,79 +1,26 @@
-# تدفّق — لوحة إدارة مهام (Kanban)
+# Kanban Task Manager · تدفّق
 
-لوحة مهام عربية (RTL) لإدارة المشاريع على طريقة كانبان: مشاريع متعددة، مهام بمسؤولين ومواعيد وتصنيفات،
-مهام فرعية وتعليقات، إحصائيات وتوزيع شغل الفريق وسجل نشاط — كل البيانات محفوظة في المتصفح (localStorage)،
-من غير سيرفر ولا قاعدة بيانات.
+Arabic RTL Kanban workspace built with React 19, Vite and Tailwind: drag-and-drop boards, multiple projects, subtasks, comments, team workload stats and an activity log.
 
-## التقنيات
+![Kanban Task Manager · تدفّق preview](docs/preview.png)
 
-| | |
-|---|---|
-| الواجهة | React 19 |
-| البناء | Vite 8 |
-| التنسيق | Tailwind CSS v4 |
-| المكوّنات | shadcn/ui على أساس Radix UI |
-| الأيقونات | Lucide |
-| الحركة | Motion |
-| الخط | Cairo (مضمّن داخل المشروع) |
+**Live:** https://kanban-task-manager-one-delta.vercel.app
 
-## المميزات
+## What it does
 
-- **أربع مراحل**: للعمل، قيد التنفيذ، مراجعة، تم — مع سحب وإفلات البطاقات بين الأعمدة على الديسكتوب،
-  وقائمة «نقل إلى» على الموبايل.
-- **مشاريع متعددة** بألوان مميزة، وكل مشروع بلوحته وإحصائياته.
-- **بطاقة مهمة كاملة**: عنوان، وصف، أولوية، مسؤول، موعد نهائي، تصنيفات، مهام فرعية بنسبة إنجاز، وتعليقات.
-- **بحث وفلترة**: كل المهام، مهامي، عاجلة، متأخرة.
-- **نظرة عامة**: مؤشرات المشروع، إنجاز آخر ٧ أيام، نسبة التقدم، توزيع الشغل على الفريق، وأقرب المواعيد.
-- **سجل نشاط** لكل حركة على المهام.
-- **وضع فاتح وغامق**، وواجهة عربية بالكامل بخط Cairo.
-- **متجاوب**: على الشاشات الصغيرة (786 بكسل وأقل) تتحوّل القائمة الجانبية إلى درج منزلق،
-  واللوحة إلى مبدّل أعمدة بعمود واحد بدل شبكة مضغوطة.
+- Drag-and-drop board with four stages
+- Multiple projects with their own cards
+- Subtasks, comments and assignees
+- Team workload stats and an activity log
+- Works offline in the browser, no account needed
 
-## التشغيل
+## Stack
+
+`React 19` · `Vite` · `Tailwind CSS` · `Radix UI`
+
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
-
-يفتح على <http://localhost:5173>.
-
-## البناء
-
-```bash
-npm run build
-npm run preview
-```
-
-الناتج في مجلد `dist`.
-
-## بنية المشروع
-
-```
-src/
-├─ components/
-│  ├─ ui/            # مكوّنات الواجهة (زر، حوار، قائمة منسدلة، تبويبات، ...)
-│  ├─ board-view.jsx # اللوحة: أعمدة ديسكتوب + مبدّل أعمدة للموبايل
-│  ├─ board-column.jsx
-│  ├─ task-card.jsx
-│  ├─ task-dialog.jsx
-│  ├─ sidebar.jsx
-│  ├─ app-header.jsx
-│  └─ views/         # نظرة عامة + سجل النشاط
-├─ lib/
-│  ├─ data.js        # النماذج، البيانات التجريبية، حسابات التواريخ والإحصاءات
-│  └─ utils.js
-├─ assets/fonts/     # Cairo (woff2)
-├─ App.jsx
-└─ index.css         # متغيرات التصميم + Tailwind
-```
-
-## ملاحظات
-
-- الواجهة فقط: مفيش باك إند ولا مستخدمين حقيقيين. كل التغييرات تُحفظ في `localStorage` على نفس المتصفح.
-- «إعادة البيانات التجريبية» من قائمة الحساب ترجّع المشاريع الأصلية.
-- الدخول بالاسم فقط لتجربة المساحة — مفيش كلمات مرور ولا تحقق.
-
-## الترخيص
-
-MIT
